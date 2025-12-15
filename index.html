@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitosis & Meiosis | A-Level Biology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6A11CB;
+            --secondary: #2575FC;
+            --accent: #FF4E50;
+            --light: #F0F4FF;
+            --dark: #1A0B2E;
+            --success: #38B000;
+            --warning: #FF9E00;
+            --text: #2D3047;
+            --bg-light: #f8f9ff;
+            --card-bg: #ffffff;
+            --mitosis: #6A11CB;
+            --meiosis: #2575FC;
+            --interphase: #FF9E00;
+            --cytokinesis: #38B000;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            max-width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating background elements */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            color: var(--primary);
+            font-size: 24px;
+            animation: float 25s infinite linear;
+        }
+        
+        .floating-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(106, 17, 203, 0.08);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 8px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 78, 80, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: linear-gradient(45deg, #FFD700, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+            word-wrap: break-word;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            position: relative;
+            font-size: 1.6rem;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 12px;
+            font-size: 1.4rem;
+        }
+        
+        h4 {
+            color: var(--primary);
+            margin: 15px 0 8px;
+            font-size: 1.2rem;
+        }
+        
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px 0;
+            width: 100%;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        
+        .intro-card {
+            background: linear-gradient(135deg, #F0F4FF, #E6EBFF);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #F0F4FF, #E6EBFF);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid var(--success);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        
+        .mitosis-box {
+            background: linear-gradient(135deg, #F3E5FF, #E9D4FF);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid var(--mitosis);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        
+        .meiosis-box {
+            background: linear-gradient(135deg, #E5F1FF, #D4E7FF);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid var(--meiosis);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        
+        .phase-box {
+            background: linear-gradient(135deg, #FFF5E6, #FFEECC);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 5px solid var(--interphase);
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #FFF0F3, #FFE4E9);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .comparison-box {
+            background: linear-gradient(135deg, #E6FFE6, #D4FFD4);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid var(--success);
+        }
+        
+        .diagram-box {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.95rem;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9ff;
+        }
+        
+        tr:hover {
+            background-color: #eef2ff;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .btn-mitosis {
+            background: linear-gradient(135deg, var(--mitosis), #8A2BE2);
+        }
+        
+        .btn-meiosis {
+            background: linear-gradient(135deg, var(--meiosis), #1E90FF);
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #F0F4FF, #E6EBFF);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 5px solid var(--secondary);
+            width: 100%;
+        }
+        
+        .quiz-instructions {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border-left: 5px solid var(--warning);
+        }
+        
+        .quiz-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+            width: 100%;
+        }
+        
+        .timer {
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 18px 0;
+            color: var(--accent);
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .question {
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #f9f9ff;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .options {
+            margin-left: 0;
+        }
+        
+        .option {
+            margin: 12px 0;
+            padding: 12px;
+            background-color: #f5f7ff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+        
+        .option:hover {
+            background-color: #e6ebff;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .option.selected {
+            background-color: #d6e0ff;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-left: 4px solid var(--success);
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .results {
+            text-align: center;
+            padding: 28px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 5px solid var(--success);
+            width: 100%;
+        }
+        
+        .score {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 15px 0;
+        }
+        
+        .feedback {
+            margin: 18px 0;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .strength {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .improvement {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .homework {
+            background: linear-gradient(135deg, #FCE4EC, #F8BBD9);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 5px solid #E91E63;
+            width: 100%;
+        }
+        
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 18px 0;
+            justify-content: center;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 6px solid var(--accent);
+            width: 100%;
+        }
+        
+        .creator-link {
+            text-align: center;
+            margin: 18px 0;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        
+        .creator-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .creator-link a:hover {
+            color: var(--accent);
+        }
+        
+        /* Styling for mitosis/meiosis phases */
+        .phase-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .phase-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 5px solid var(--interphase);
+        }
+        
+        .phase-card.mitosis {
+            border-top-color: var(--mitosis);
+        }
+        
+        .phase-card.meiosis {
+            border-top-color: var(--meiosis);
+        }
+        
+        .phase-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Tablet styles */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+                padding: 0 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            h3 {
+                font-size: 1.5rem;
+            }
+            
+            .card {
+                padding: 28px;
+            }
+            
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            
+            .wide-card {
+                grid-column: 1 / -1;
+            }
+            
+            table {
+                font-size: 1rem;
+                display: table;
+                overflow-x: visible;
+                white-space: normal;
+            }
+        }
+        
+        /* Desktop styles */
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+            
+            .card {
+                padding: 30px;
+            }
+        }
+        
+        /* Large desktop styles */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        /* Small mobile adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            header {
+                padding: 20px 0;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .card {
+                padding: 18px;
+            }
+            
+            .btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+                display: block;
+                width: 100%;
+                margin: 8px 0;
+            }
+            
+            .resource-links {
+                flex-direction: column;
+            }
+            
+            .phase-container {
+                flex-direction: column;
+            }
+        }
+        
+        /* Prevent horizontal scrolling */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Ensure all content fits within viewport */
+        img, table, .diagram-box {
+            max-width: 100%;
+        }
+        
+        /* Improve text readability on small screens */
+        p, li, td {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 767px) {
+            p, li, td {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Animation for cell division phases */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-bg" id="floatingBg"></div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+            </div>
+            <h1>Mitosis & Meiosis</h1>
+            <p class="tagline">Understanding Cell Division: From Growth to Genetic Diversity</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-grid">
+            <section class="card intro-card wide-card">
+                <h2>Welcome to Cell Division!</h2>
+                <p>This resource explores the fascinating processes of mitosis and meiosis - the fundamental mechanisms of cell division that enable growth, repair, and reproduction. Get ready to learn about:</p>
+                <ul>
+                    <li>The cell cycle and its regulation</li>
+                    <li>Mitosis: Growth and repair division</li>
+                    <li>Meiosis: Gamete formation for sexual reproduction</li>
+                    <li>Chromosome behavior during division</li>
+                    <li>Genetic variation through crossing over and independent assortment</li>
+                    <li>Comparisons between mitosis and meiosis</li>
+                </ul>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>I. The Cell Cycle: Life of a Cell</h2>
+                
+                <div class="definition-box">
+                    <p><strong>The Cell Cycle</strong> is the series of events that takes place in a cell leading to its division and duplication. It consists of interphase (G₁, S, G₂ phases) and the mitotic phase (mitosis and cytokinesis).</p>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>The Cell Cycle</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cell_cycle.svg/800px-Cell_cycle.svg.png" alt="Cell Cycle Diagram" class="diagram">
+                    <p>The eukaryotic cell cycle showing interphase (G₁, S, G₂) and mitotic phase (M)</p>
+                </div>
+                
+                <h3>A. Interphase: Preparation for Division</h3>
+                
+                <div class="phase-container">
+                    <div class="phase-card">
+                        <div class="phase-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                        <h4>G₁ Phase</h4>
+                        <p><strong>First Gap Phase</strong></p>
+                        <ul>
+                            <li>Cell growth</li>
+                            <li>Protein synthesis</li>
+                            <li>Organelle duplication</li>
+                            <li>Decision to divide</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-icon"><i class="fas fa-copy"></i></div>
+                        <h4>S Phase</h4>
+                        <p><strong>Synthesis Phase</strong></p>
+                        <ul>
+                            <li>DNA replication</li>
+                            <li>Chromosome duplication</li>
+                            <li>Histone synthesis</li>
+                            <li>Centrosome duplication</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-icon"><i class="fas fa-check-double"></i></div>
+                        <h4>G₂ Phase</h4>
+                        <p><strong>Second Gap Phase</strong></p>
+                        <ul>
+                            <li>Final growth</li>
+                            <li>Protein synthesis</li>
+                            <li>Checkpoint for DNA damage</li>
+                            <li>Preparation for mitosis</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="concept-box">
+                    <p><strong>Key Concept:</strong> Interphase is not a "resting" phase but a period of intense biochemical activity and growth. Cells spend about 90% of their time in interphase.</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card mitosis-box">
+                <h2>II. Mitosis: Somatic Cell Division</h2>
+                
+                <div class="definition-box">
+                    <p><strong>Mitosis</strong> is the process of nuclear division in eukaryotic cells that produces two genetically identical daughter nuclei. It is followed by cytokinesis (division of cytoplasm) to form two daughter cells.</p>
+                </div>
+                
+                <h3>The Four Stages of Mitosis</h3>
+                
+                <div class="phase-container">
+                    <div class="phase-card mitosis">
+                        <div class="phase-icon"><i class="fas fa-compress"></i></div>
+                        <h4>Prophase</h4>
+                        <ul>
+                            <li>Chromatin condenses into visible chromosomes</li>
+                            <li>Each chromosome = 2 sister chromatids</li>
+                            <li>Nuclear envelope breaks down</li>
+                            <li>Spindle apparatus forms</li>
+                            <li>Centrioles move to opposite poles</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card mitosis">
+                        <div class="phase-icon"><i class="fas fa-align-center"></i></div>
+                        <h4>Metaphase</h4>
+                        <ul>
+                            <li>Chromosomes align at metaphase plate</li>
+                            <li>Spindle fibers attach to kinetochores</li>
+                            <li>Chromosomes under maximum tension</li>
+                            <li>Checkpoint ensures all chromosomes are attached</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card mitosis">
+                        <div class="phase-icon"><i class="fas fa-arrows-alt-v"></i></div>
+                        <h4>Anaphase</h4>
+                        <ul>
+                            <li>Sister chromatids separate</li>
+                            <li>Pulled to opposite poles by spindle fibers</li>
+                            <li>Chromosomes now called daughter chromosomes</li>
+                            <li>Cell elongates</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card mitosis">
+                        <div class="phase-icon"><i class="fas fa-expand"></i></div>
+                        <h4>Telophase</h4>
+                        <ul>
+                            <li>Chromosomes arrive at poles</li>
+                            <li>Chromosomes decondense into chromatin</li>
+                            <li>Nuclear envelopes reform</li>
+                            <li>Spindle apparatus disassembles</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>Mitosis: Visual Overview</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mitosis_Stages.svg/800px-Mitosis_Stages.svg.png" alt="Mitosis Stages" class="diagram">
+                    <p>The four stages of mitosis: Prophase, Metaphase, Anaphase, Telophase (PMAT)</p>
+                </div>
+                
+                <h3>Cytokinesis: Division of Cytoplasm</h3>
+                
+                <div class="phase-box">
+                    <h4>Cytokinesis in Animal Cells</h4>
+                    <ul>
+                        <li>Cleavage furrow forms</li>
+                        <li>Actin-myosin ring contracts</li>
+                        <li>Cell pinches into two</li>
+                        <li>Begins during anaphase</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-box">
+                    <h4>Cytokinesis in Plant Cells</h4>
+                    <ul>
+                        <li>Cell plate forms at equator</li>
+                        <li>Vesicles from Golgi fuse to form plate</li>
+                        <li>Cell wall materials deposited</li>
+                        <li>New cell wall separates cells</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <p><strong>Remember:</strong> Mitosis ensures genetic continuity. Each daughter cell receives an exact copy of the parent cell's chromosomes, maintaining the same chromosome number (diploid, 2n).</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card meiosis-box">
+                <h2>III. Meiosis: Gamete Formation</h2>
+                
+                <div class="definition-box">
+                    <p><strong>Meiosis</strong> is a specialized type of cell division that reduces the chromosome number by half, producing four haploid gametes (sex cells) from one diploid parent cell. It consists of two consecutive divisions: Meiosis I and Meiosis II.</p>
+                </div>
+                
+                <h3>Why Meiosis Matters:</h3>
+                <ol>
+                    <li>Produces gametes (sperm and egg cells)</li>
+                    <li>Reduces chromosome number from diploid (2n) to haploid (n)</li>
+                    <li>Generates genetic variation through crossing over and independent assortment</li>
+                    <li>Ensures fertilization restores diploid number</li>
+                </ol>
+                
+                <div class="diagram-box">
+                    <h4>Meiosis Overview</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Meiosis_Stages.svg/800px-Meiosis_Stages.svg.png" alt="Meiosis Stages" class="diagram">
+                    <p>Meiosis I (reduction division) and Meiosis II (equational division) with their phases</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>IV. Meiosis I: The Reduction Division</h2>
+                
+                <h3>A. Prophase I: The Most Complex Phase</h3>
+                
+                <div class="phase-container">
+                    <div class="phase-card meiosis">
+                        <h4>Leptotene</h4>
+                        <ul>
+                            <li>Chromosomes condense</li>
+                            <li>Become visible as thin threads</li>
+                            <li>Homologous chromosomes start pairing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card meiosis">
+                        <h4>Zygotene</h4>
+                        <ul>
+                            <li>Synapsis begins</li>
+                            <li>Homologous chromosomes pair</li>
+                            <li>Form bivalents (tetrads)</li>
+                            <li>Synaptonemal complex forms</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card meiosis">
+                        <h4>Pachytene</h4>
+                        <ul>
+                            <li>Chromosomes thicken</li>
+                            <li>Crossing over occurs</li>
+                            <li>Chiasmata visible</li>
+                            <li>Genetic recombination</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card meiosis">
+                        <h4>Diplotene</h4>
+                        <ul>
+                            <li>Homologues begin to separate</li>
+                            <li>Remain connected at chiasmata</li>
+                            <li>Chromosomes decondense slightly</li>
+                            <li>Active transcription in some cells</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card meiosis">
+                        <h4>Diakinesis</h4>
+                        <ul>
+                            <li>Chromosomes recondense</li>
+                            <li>Nuclear envelope breaks down</li>
+                            <li>Spindle formation</li>
+                            <li>Chiasmata terminalize</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="concept-box">
+                    <p><strong>Crossing Over:</strong> During pachytene, non-sister chromatids exchange segments at chiasmata. This creates new combinations of alleles, contributing to genetic variation.</p>
+                </div>
+                
+                <h3>B. Metaphase I</h3>
+                <div class="phase-box">
+                    <ul>
+                        <li>Bivalents align at metaphase plate</li>
+                        <li>Independent assortment occurs</li>
+                        <li>Spindle fibers attach to kinetochores</li>
+                        <li>Homologous pairs orient randomly</li>
+                    </ul>
+                </div>
+                
+                <h3>C. Anaphase I</h3>
+                <div class="phase-box">
+                    <ul>
+                        <li>Homologous chromosomes separate</li>
+                        <li>Sister chromatids remain attached</li>
+                        <li>Chromosomes move to opposite poles</li>
+                        <li>Reduction in chromosome number</li>
+                    </ul>
+                </div>
+                
+                <h3>D. Telophase I & Cytokinesis I</h3>
+                <div class="phase-box">
+                    <ul>
+                        <li>Chromosomes arrive at poles</li>
+                        <li>Nuclear envelopes may reform</li>
+                        <li>Cytokinesis divides cell into two</li>
+                        <li>Each cell now haploid (n) but chromosomes still duplicated</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>V. Meiosis II: The Equational Division</h2>
+                
+                <p>Meiosis II resembles mitosis but starts with haploid cells. No DNA replication occurs between meiosis I and II.</p>
+                
+                <h3>Phases of Meiosis II</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Key Events</th>
+                            <th>Chromosome Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Prophase II</strong></td>
+                            <td>Chromosomes condense, spindle forms, nuclear envelope breaks down</td>
+                            <td>Haploid (n) with duplicated chromosomes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Metaphase II</strong></td>
+                            <td>Chromosomes align at metaphase plate, spindle fibers attach</td>
+                            <td>Haploid (n) with duplicated chromosomes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anaphase II</strong></td>
+                            <td>Sister chromatids separate, move to opposite poles</td>
+                            <td>Haploid (n) with unduplicated chromosomes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Telophase II</strong></td>
+                            <td>Chromosomes arrive at poles, decondense, nuclear envelopes reform</td>
+                            <td>Haploid (n) with unduplicated chromosomes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cytokinesis II</strong></td>
+                            <td>Cytoplasm divides, four haploid daughter cells produced</td>
+                            <td>Four haploid gametes (n)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="diagram-box">
+                    <h4>Meiosis: From Diploid to Haploid</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Meiosis_Overview_new.svg/800px-Meiosis_Overview_new.svg.png" alt="Meiosis Overview" class="diagram">
+                    <p>Meiosis produces four genetically distinct haploid cells from one diploid parent cell</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>VI. Genetic Variation in Meiosis</h2>
+                
+                <h3>A. Sources of Genetic Diversity</h3>
+                
+                <div class="phase-container">
+                    <div class="phase-card">
+                        <div class="phase-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <h4>Crossing Over</h4>
+                        <p>Exchange of genetic material between non-sister chromatids during Prophase I</p>
+                        <ul>
+                            <li>Creates recombinant chromosomes</li>
+                            <li>New combinations of alleles</li>
+                            <li>Occurs at chiasmata</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-icon"><i class="fas fa-random"></i></div>
+                        <h4>Independent Assortment</h4>
+                        <p>Random orientation of homologous pairs at Metaphase I</p>
+                        <ul>
+                            <li>2ⁿ possible combinations</li>
+                            <li>n = haploid number</li>
+                            <li>Humans: 2²³ ≈ 8.4 million combinations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <div class="phase-icon"><i class="fas fa-dice"></i></div>
+                        <h4>Random Fertilization</h4>
+                        <p>Any sperm can fertilize any egg</p>
+                        <ul>
+                            <li>Combines genetic material from two parents</li>
+                            <li>Enormous potential variation</li>
+                            <li>Humans: 8.4M × 8.4M ≈ 70 trillion combinations</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="concept-box">
+                    <p><strong>Why Variation Matters:</strong> Genetic variation is the raw material for evolution. It allows populations to adapt to changing environments and provides resilience against diseases.</p>
+                </div>
+                
+                <h3>B. Significance of Meiosis</h3>
+                <ol>
+                    <li><strong>Maintains chromosome number</strong> across generations</li>
+                    <li><strong>Produces genetic variation</strong> essential for evolution</li>
+                    <li><strong>Ensures proper chromosome segregation</strong> to gametes</li>
+                    <li><strong>Allows for genetic recombination</strong> creating unique individuals</li>
+                </ol>
+            </section>
+            
+            <section class="card wide-card comparison-box">
+                <h2>VII. Mitosis vs. Meiosis: Key Differences</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Mitosis</th>
+                            <th>Meiosis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Purpose</strong></td>
+                            <td>Growth, repair, asexual reproduction</td>
+                            <td>Gamete formation, sexual reproduction</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Number of Divisions</strong></td>
+                            <td>One division</td>
+                            <td>Two consecutive divisions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Daughter Cells</strong></td>
+                            <td>Two diploid (2n) cells</td>
+                            <td>Four haploid (n) cells</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Genetic Composition</strong></td>
+                            <td>Genetically identical to parent</td>
+                            <td>Genetically different from parent and each other</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chromosome Pairing</strong></td>
+                            <td>No pairing of homologues</td>
+                            <td>Homologous chromosomes pair (synapsis)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Crossing Over</strong></td>
+                            <td>Does not occur</td>
+                            <td>Occurs during Prophase I</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Occurrence</strong></td>
+                            <td>Somatic cells</td>
+                            <td>Germ cells in reproductive organs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Role in Life Cycle</strong></td>
+                            <td>Increases cell number</td>
+                            <td>Reduces chromosome number, creates variation</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="diagram-box">
+                    <h4>Comparison Diagram</h4>
+                    <img src="https://www.researchgate.net/profile/Shirin-Azizidoost-2/publication/330926137/figure/fig1/AS:721099017420802@1548962293043/Schematic-difference-between-mitosis-and-meiosis-Mitosis-meiosis-I-and-meiosis-II.png" alt="Mitosis vs Meiosis" class="diagram">
+                    <p>Visual comparison of mitosis and meiosis processes and outcomes</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>VIII. Cell Division Regulation & Cancer</h2>
+                
+                <h3>A. Cell Cycle Checkpoints</h3>
+                
+                <div class="phase-container">
+                    <div class="phase-card">
+                        <h4>G₁ Checkpoint</h4>
+                        <p><strong>Restriction Point</strong></p>
+                        <ul>
+                            <li>Checks cell size</li>
+                            <li>Nutrient availability</li>
+                            <li>DNA damage</li>
+                            <li>Growth factors</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <h4>G₂ Checkpoint</h4>
+                        <p><strong>DNA Integrity Check</strong></p>
+                        <ul>
+                            <li>DNA replication complete</li>
+                            <li>DNA damage repaired</li>
+                            <li>Cell size adequate</li>
+                            <li>Protein reserves sufficient</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <h4>M Checkpoint</h4>
+                        <p><strong>Spindle Assembly Check</strong></p>
+                        <ul>
+                            <li>Chromosome attachment to spindle</li>
+                            <li>Proper alignment at metaphase</li>
+                            <li>Prevents aneuploidy</li>
+                            <li>Ensures equal chromosome distribution</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>B. Cancer: Uncontrolled Cell Division</h3>
+                
+                <div class="concept-box">
+                    <p><strong>Cancer</strong> results from mutations in genes that regulate the cell cycle, leading to uncontrolled cell division and tumor formation.</p>
+                </div>
+                
+                <div class="phase-box">
+                    <h4>Key Characteristics of Cancer Cells</h4>
+                    <ul>
+                        <li>Uncontrolled proliferation</li>
+                        <li>Loss of contact inhibition</li>
+                        <li>Ability to metastasize</li>
+                        <li>Evasion of apoptosis (programmed cell death)</li>
+                        <li>Angiogenesis (formation of new blood vessels)</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-box">
+                    <h4>Oncogenes vs Tumor Suppressor Genes</h4>
+                    <ul>
+                        <li><strong>Oncogenes:</strong> Mutated proto-oncogenes that promote cell division (gas pedal stuck)</li>
+                        <li><strong>Tumor Suppressors:</strong> Genes that inhibit cell division; mutations inactivate them (brakes fail)</li>
+                        <li><strong>Examples:</strong> p53 (tumor suppressor), RAS (oncogene)</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>Practice Problems ✍️</h2>
+                
+                <div class="example-box">
+                    <p><strong>Problem 1:</strong> A cell has 6 chromosomes in G₁ phase. How many chromosomes and chromatids will it have at: a) G₂ phase, b) Metaphase of mitosis, c) After cytokinesis?</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 2:</strong> Describe the key events that occur during Prophase I of meiosis and explain their significance for genetic variation.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 3:</strong> Compare and contrast cytokinesis in plant and animal cells.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 4:</strong> A diploid cell with 2n=8 undergoes meiosis. How many chromosomes will be in each gamete? How many different chromosome combinations are possible due to independent assortment?</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 5:</strong> Explain how errors in cell cycle regulation can lead to cancer, mentioning specific checkpoints and genes involved.</p>
+                </div>
+                
+                <h3>Solutions</h3>
+                
+                <div class="example-box">
+                    <p><strong>Solution 1:</strong></p>
+                    <ul>
+                        <li>a) G₂ phase: 6 chromosomes, 12 chromatids (after DNA replication)</li>
+                        <li>b) Metaphase: 6 chromosomes, 12 chromatids (aligned at metaphase plate)</li>
+                        <li>c) After cytokinesis: Each daughter cell has 6 chromosomes, 6 chromatids</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 2:</strong></p>
+                    <p>Prophase I includes: chromosome condensation, synapsis (pairing of homologues), crossing over (exchange of genetic material at chiasmata), and formation of the spindle apparatus. Crossing over creates recombinant chromosomes with new allele combinations, contributing significantly to genetic variation.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 3:</strong></p>
+                    <p><strong>Animal cells:</strong> Cleavage furrow forms via actin-myosin contraction, pinching cell into two.</p>
+                    <p><strong>Plant cells:</strong> Cell plate forms from Golgi vesicles at equator, developing into new cell wall.</p>
+                    <p><strong>Key difference:</strong> Animal cells contract inward; plant cells build new wall outward.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 4:</strong></p>
+                    <ul>
+                        <li>Each gamete will have n=4 chromosomes (haploid number)</li>
+                        <li>Possible combinations due to independent assortment: 2ⁿ = 2⁴ = 16 different chromosome combinations</li>
+                        <li>With crossing over, even more genetic variation is possible</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 5:</strong></p>
+                    <p>Mutations in cell cycle regulators can disrupt checkpoints: G₁ checkpoint failure allows damaged cells to divide; p53 tumor suppressor mutations prevent DNA repair or apoptosis; oncogene mutations (like RAS) cause constant growth signals. Multiple mutations are usually required for cancer development.</p>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>Key Concepts Recap</h2>
+                
+                <div class="concept-box">
+                    <h3>Cell Cycle Phases</h3>
+                    <p>Interphase (G₁, S, G₂) → Mitosis (PMAT) → Cytokinesis</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Mitosis Purpose</h3>
+                    <p>Growth, repair, asexual reproduction → 2 identical diploid cells</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Meiosis Purpose</h3>
+                    <p>Gamete formation → 4 genetically unique haploid cells</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Genetic Variation Sources</h3>
+                    <p>Crossing over, independent assortment, random fertilization</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Chromosome Numbers</h3>
+                    <p>Diploid (2n): somatic cells; Haploid (n): gametes</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Cancer Connection</h3>
+                    <p>Uncontrolled cell division due to mutations in cell cycle regulators</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>Learning Resources</h2>
+                <p>Enhance your understanding with these excellent video resources:</p>
+                
+                <div class="resource-links">
+                    <a href="https://www.youtube.com/watch?v=ofjyw7ARP1c" class="btn btn-mitosis" target="_blank">
+                        <i class="fab fa-youtube"></i> Mitosis: Splitting Up is Complicated
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=VzDMG7ke69g" class="btn btn-meiosis" target="_blank">
+                        <i class="fab fa-youtube"></i> Meiosis: Where the Sex Starts
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=QVCjdNxJreE" class="btn" target="_blank">
+                        <i class="fab fa-youtube"></i> Mitosis vs Meiosis
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=LEpTTolebqo" class="btn" target="_blank">
+                        <i class="fab fa-youtube"></i> Cell Cycle & Cancer
+                    </a>
+                </div>
+                
+                <div class="creator-link">
+                    <p>Tutor: Kennis | Tutorial: Toscana | Contact: +234 803 933 1829 | Year: 2025</p>
+                    <p>Page designed by <a href="https://wa.me/qr/5XXPE2NTKQGSO1" target="_blank">KenStack</a></p>
+                </div>
+            </section>
+        </div>
+        
+        <section class="quiz-section wide-card">
+            <h2>Quiz Time! 🧠</h2>
+            <p>Test your knowledge with 30 questions about Mitosis & Meiosis!</p>
+            
+            <div class="quiz-instructions">
+                <h3><i class="fas fa-info-circle"></i> Quiz Instructions</h3>
+                <p><strong>Topic:</strong> Mitosis & Meiosis</p>
+                <p><strong>Duration:</strong> 30 minutes ⏱️</p>
+                <p><strong>Questions:</strong> 30 multiple-choice questions</p>
+                <p>After submission, you'll receive detailed feedback with your score, percentage, and personalized analysis.</p>
+                <p><strong>Remember:</strong> This is a learning tool to help you identify strengths and areas for improvement.</p>
+            </div>
+            
+            <button id="startQuiz" class="btn">
+                <i class="fas fa-play"></i> Start Quiz Now
+            </button>
+            
+            <div id="quizContainer" class="quiz-container hidden">
+                <div class="timer" id="timer">30:00</div>
+                
+                <div id="questions">
+                    <!-- Questions will be inserted here by JavaScript -->
+                </div>
+                
+                <button id="submitQuiz" class="btn btn-success">
+                    <i class="fas fa-paper-plane"></i> Submit Quiz
+                </button>
+            </div>
+            
+            <div id="results" class="results hidden">
+                <!-- Results will be displayed here -->
+            </div>
+        </section>
+        
+        <section class="homework wide-card">
+            <h2>Homework Assignment</h2>
+            <ul>
+                <li>🎯 Draw and label the stages of mitosis in both plant and animal cells</li>
+                <li>🎯 Create a diagram comparing the processes of mitosis and meiosis</li>
+                <li>🎯 Explain how crossing over during meiosis contributes to genetic variation</li>
+                <li>🎯 Research and summarize the role of p53 in preventing cancer</li>
+                <li>🎯 Complete the quiz and review any incorrect answers</li>
+            </ul>
+        </section>
+        
+        <section class="card wide-card">
+            <h2>End of Class</h2>
+            <p>Excellent work today! 👏</p>
+            <p>You've mastered the complex processes of cell division that are fundamental to life itself.</p>
+            <p>Remember: Every cell in your body originated from these precise divisions! 🌟</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Mitosis & Meiosis Learning Resource &copy; 2025</p>
+            <p>Designed for A-Level Biology Students</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">"The beauty of life is in its details - and cell division is one of nature's most exquisite dances."</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating background elements
+        function createFloatingElements() {
+            const floatingBg = document.getElementById('floatingBg');
+            const biologyIcons = [
+                'fa-dna', 'fa-cell', 'fa-microscope', 'fa-atom', 
+                'fa-seedling', 'fa-flask', 'fa-vial', 'fa-stethoscope',
+                'fa-compress', 'fa-expand', 'fa-arrows-alt-v', 'fa-random'
+            ];
+            
+            // Create floating icons
+            for (let i = 0; i < 25; i++) {
+                const icon = document.createElement('i');
+                icon.className = `floating-element fas ${biologyIcons[Math.floor(Math.random() * biologyIcons.length)]}`;
+                icon.style.left = `${Math.random() * 100}%`;
+                icon.style.animationDelay = `${Math.random() * 25}s`;
+                icon.style.fontSize = `${Math.random() * 20 + 15}px`;
+                floatingBg.appendChild(icon);
+            }
+            
+            // Create floating bubbles
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'floating-bubble';
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDelay = `${Math.random() * 20}s`;
+                bubble.style.width = `${Math.random() * 50 + 15}px`;
+                bubble.style.height = bubble.style.width;
+                floatingBg.appendChild(bubble);
+            }
+        }
+        
+        // Initialize floating elements
+        createFloatingElements();
+
+        // Quiz questions array (30 questions)
+        const quizQuestions = [
+            {
+                question: "What is the correct order of the cell cycle phases?",
+                options: [
+                    "G₁ → S → G₂ → M → C",
+                    "S → G₁ → G₂ → M → C",
+                    "G₁ → G₂ → S → M → C",
+                    "M → G₁ → S → G₂ → C"
+                ],
+                correct: 0,
+                explanation: "The correct order is G₁ (gap 1) → S (synthesis) → G₂ (gap 2) → M (mitosis) → C (cytokinesis)."
+            },
+            {
+                question: "During which phase of the cell cycle is DNA replicated?",
+                options: [
+                    "G₁ phase",
+                    "S phase",
+                    "G₂ phase",
+                    "M phase"
+                ],
+                correct: 1,
+                explanation: "DNA replication occurs during the S (synthesis) phase of interphase."
+            },
+            {
+                question: "Which of the following is NOT a phase of mitosis?",
+                options: [
+                    "Prophase",
+                    "Metaphase",
+                    "Interphase",
+                    "Telophase"
+                ],
+                correct: 2,
+                explanation: "Interphase is not part of mitosis; it's the preparatory phase before mitosis. Mitosis consists of prophase, metaphase, anaphase, and telophase."
+            },
+            {
+                question: "During which phase of mitosis do chromosomes align at the metaphase plate?",
+                options: [
+                    "Prophase",
+                    "Metaphase",
+                    "Anaphase",
+                    "Telophase"
+                ],
+                correct: 1,
+                explanation: "Chromosomes align at the metaphase plate during metaphase."
+            },
+            {
+                question: "What is the main difference between cytokinesis in plant and animal cells?",
+                options: [
+                    "Plant cells form a cleavage furrow, animal cells form a cell plate",
+                    "Animal cells form a cleavage furrow, plant cells form a cell plate",
+                    "Both form cleavage furrows",
+                    "Both form cell plates"
+                ],
+                correct: 1,
+                explanation: "Animal cells form a cleavage furrow that pinches the cell in two, while plant cells form a cell plate that develops into a new cell wall."
+            },
+            {
+                question: "How many daughter cells are produced by mitosis?",
+                options: [
+                    "1",
+                    "2",
+                    "4",
+                    "8"
+                ],
+                correct: 1,
+                explanation: "Mitosis produces 2 daughter cells that are genetically identical to the parent cell."
+            },
+            {
+                question: "What is the chromosome number of a human somatic cell?",
+                options: [
+                    "Haploid (n)",
+                    "Diploid (2n)",
+                    "Triploid (3n)",
+                    "Tetraploid (4n)"
+                ],
+                correct: 1,
+                explanation: "Human somatic cells are diploid (2n), containing 46 chromosomes (23 pairs)."
+            },
+            {
+                question: "During which phase of meiosis does crossing over occur?",
+                options: [
+                    "Prophase I",
+                    "Metaphase I",
+                    "Anaphase I",
+                    "Prophase II"
+                ],
+                correct: 0,
+                explanation: "Crossing over occurs during prophase I of meiosis, specifically during the pachytene substage."
+            },
+            {
+                question: "How many daughter cells are produced by meiosis?",
+                options: [
+                    "1",
+                    "2",
+                    "4",
+                    "8"
+                ],
+                correct: 2,
+                explanation: "Meiosis produces 4 haploid daughter cells (gametes)."
+            },
+            {
+                question: "What is the chromosome number of a human gamete?",
+                options: [
+                    "Haploid (n)",
+                    "Diploid (2n)",
+                    "Triploid (3n)",
+                    "Tetraploid (4n)"
+                ],
+                correct: 0,
+                explanation: "Human gametes are haploid (n), containing 23 chromosomes."
+            },
+            {
+                question: "Which of the following is a source of genetic variation in meiosis?",
+                options: [
+                    "Crossing over",
+                    "Independent assortment",
+                    "Random fertilization",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "All of these are sources of genetic variation: crossing over (prophase I), independent assortment (metaphase I), and random fertilization."
+            },
+            {
+                question: "During which phase of meiosis do homologous chromosomes separate?",
+                options: [
+                    "Anaphase I",
+                    "Telophase I",
+                    "Anaphase II",
+                    "Telophase II"
+                ],
+                correct: 0,
+                explanation: "Homologous chromosomes separate during anaphase I of meiosis."
+            },
+            {
+                question: "During which phase of meiosis do sister chromatids separate?",
+                options: [
+                    "Anaphase I",
+                    "Telophase I",
+                    "Anaphase II",
+                    "Telophase II"
+                ],
+                correct: 2,
+                explanation: "Sister chromatids separate during anaphase II of meiosis."
+            },
+            {
+                question: "What is the purpose of mitosis?",
+                options: [
+                    "Growth and repair",
+                    "Gamete formation",
+                    "Genetic variation",
+                    "All of the above"
+                ],
+                correct: 0,
+                explanation: "Mitosis is for growth, repair, and asexual reproduction, producing genetically identical cells."
+            },
+            {
+                question: "What is the purpose of meiosis?",
+                options: [
+                    "Growth and repair",
+                    "Gamete formation",
+                    "Increasing chromosome number",
+                    "Producing identical cells"
+                ],
+                correct: 1,
+                explanation: "Meiosis is for gamete formation (sperm and egg cells) in sexual reproduction."
+            },
+            {
+                question: "A cell with 10 chromosomes undergoes mitosis. How many chromosomes will each daughter cell have?",
+                options: [
+                    "5",
+                    "10",
+                    "20",
+                    "40"
+                ],
+                correct: 1,
+                explanation: "Mitosis produces daughter cells with the same chromosome number as the parent cell (10 chromosomes)."
+            },
+            {
+                question: "A cell with 10 chromosomes undergoes meiosis. How many chromosomes will each gamete have?",
+                options: [
+                    "5",
+                    "10",
+                    "20",
+                    "40"
+                ],
+                correct: 0,
+                explanation: "Meiosis reduces the chromosome number by half, so gametes will have 5 chromosomes (haploid number)."
+            },
+            {
+                question: "Which checkpoint ensures all chromosomes are properly attached to the spindle?",
+                options: [
+                    "G₁ checkpoint",
+                    "G₂ checkpoint",
+                    "M checkpoint",
+                    "S checkpoint"
+                ],
+                correct: 2,
+                explanation: "The M checkpoint (spindle assembly checkpoint) ensures all chromosomes are properly attached to spindle fibers before anaphase begins."
+            },
+            {
+                question: "What is the function of the p53 protein?",
+                options: [
+                    "Promotes cell division",
+                    "Inhibits cell division",
+                    "Causes mutations",
+                    "Repairs DNA damage"
+                ],
+                correct: 1,
+                explanation: "p53 is a tumor suppressor protein that inhibits cell division and can trigger apoptosis (cell death) if DNA damage is irreparable."
+            },
+            {
+                question: "Which of the following is a characteristic of cancer cells?",
+                options: [
+                    "Contact inhibition",
+                    "Controlled growth",
+                    "Metastasis",
+                    "Normal cell cycle checkpoints"
+                ],
+                correct: 2,
+                explanation: "Metastasis (spreading to other tissues) is a characteristic of cancer cells. They lack contact inhibition and have uncontrolled growth."
+            },
+            {
+                question: "In which organ does meiosis occur in males?",
+                options: [
+                    "Liver",
+                    "Testes",
+                    "Kidneys",
+                    "Pancreas"
+                ],
+                correct: 1,
+                explanation: "In males, meiosis occurs in the testes, specifically in the seminiferous tubules, producing sperm cells."
+            },
+            {
+                question: "In which organ does meiosis occur in females?",
+                options: [
+                    "Uterus",
+                    "Ovaries",
+                    "Fallopian tubes",
+                    "Vagina"
+                ],
+                correct: 1,
+                explanation: "In females, meiosis occurs in the ovaries, producing egg cells (ova)."
+            },
+            {
+                question: "What structure holds sister chromatids together?",
+                options: [
+                    "Centromere",
+                    "Centriole",
+                    "Kinetochore",
+                    "Spindle fiber"
+                ],
+                correct: 0,
+                explanation: "The centromere is the region where sister chromatids are held together."
+            },
+            {
+                question: "What is the name for the pairing of homologous chromosomes during meiosis?",
+                options: [
+                    "Synapsis",
+                    "Crossing over",
+                    "Chiasma",
+                    "Disjunction"
+                ],
+                correct: 0,
+                explanation: "Synapsis is the pairing of homologous chromosomes during prophase I of meiosis."
+            },
+            {
+                question: "Where does crossing over occur?",
+                options: [
+                    "At the centromere",
+                    "At chiasmata",
+                    "At kinetochores",
+                    "At spindle poles"
+                ],
+                correct: 1,
+                explanation: "Crossing over occurs at chiasmata, which are points where homologous chromosomes exchange genetic material."
+            },
+            {
+                question: "What is the result of nondisjunction during meiosis?",
+                options: [
+                    "Normal gametes",
+                    "Gametes with extra chromosomes",
+                    "Gametes with missing chromosomes",
+                    "Both B and C"
+                ],
+                correct: 3,
+                explanation: "Nondisjunction (failure of chromosomes to separate properly) can result in gametes with extra or missing chromosomes, leading to conditions like Down syndrome."
+            },
+            {
+                question: "Which of the following is true about mitosis but not meiosis?",
+                options: [
+                    "Produces haploid cells",
+                    "Involves two divisions",
+                    "Produces genetically identical cells",
+                    "Involves crossing over"
+                ],
+                correct: 2,
+                explanation: "Mitosis produces genetically identical diploid cells, while meiosis produces genetically different haploid cells."
+            },
+            {
+                question: "How many possible chromosome combinations can result from independent assortment in humans?",
+                options: [
+                    "23",
+                    "46",
+                    "About 8 million",
+                    "About 70 trillion"
+                ],
+                correct: 2,
+                explanation: "Independent assortment in humans (with n=23) can produce 2²³ = about 8.4 million different chromosome combinations in gametes."
+            },
+            {
+                question: "What is the longest phase of the cell cycle?",
+                options: [
+                    "G₁ phase",
+                    "S phase",
+                    "G₂ phase",
+                    "Interphase"
+                ],
+                correct: 3,
+                explanation: "Interphase (G₁ + S + G₂) is the longest phase of the cell cycle, taking up about 90% of the cycle's duration."
+            },
+            {
+                question: "What is the correct sequence of meiosis phases?",
+                options: [
+                    "Prophase I → Metaphase I → Anaphase I → Telophase I → Prophase II → Metaphase II → Anaphase II → Telophase II",
+                    "Prophase → Metaphase → Anaphase → Telophase → Prophase → Metaphase → Anaphase → Telophase",
+                    "Prophase I → Anaphase I → Metaphase I → Telophase I → Prophase II → Anaphase II → Metaphase II → Telophase II",
+                    "Prophase II → Metaphase II → Anaphase II → Telophase II → Prophase I → Metaphase I → Anaphase I → Telophase I"
+                ],
+                correct: 0,
+                explanation: "The correct sequence is Prophase I → Metaphase I → Anaphase I → Telophase I → (cytokinesis) → Prophase II → Metaphase II → Anaphase II → Telophase II → (cytokinesis)."
+            }
+        ];
+
+        // Quiz functionality
+        document.getElementById('startQuiz').addEventListener('click', startQuiz);
+        document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+        let timerInterval;
+        let userAnswers = [];
+
+        function startQuiz() {
+            document.getElementById('startQuiz').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            
+            // Display questions
+            const questionsContainer = document.getElementById('questions');
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h3>Question ${index + 1}</h3>
+                    <p>${q.question}</p>
+                    <div class="options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsContainer.appendChild(questionDiv);
+            });
+
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+
+            // Start timer
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            // Initialize user answers array
+            userAnswers = new Array(quizQuestions.length).fill(-1);
+        }
+
+        function selectOption(e) {
+            const questionIndex = parseInt(e.target.getAttribute('data-question'));
+            const optionIndex = parseInt(e.target.getAttribute('data-option'));
+            
+            // Remove selected class from all options in this question
+            const options = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            e.target.classList.add('selected');
+            
+            // Store user's answer
+            userAnswers[questionIndex] = optionIndex;
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitQuiz();
+            }
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let correctCount = 0;
+            quizQuestions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = correctCount;
+            const percentage = Math.round((correctCount / quizQuestions.length) * 100);
+            
+            // Display results
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.classList.remove('hidden');
+            
+            // Generate feedback
+            let strengths = [];
+            let improvements = [];
+            
+            // Analyze performance by category
+            let mitosisCorrect = 0, mitosisTotal = 0;
+            let meiosisCorrect = 0, meiosisTotal = 0;
+            let cellCycleCorrect = 0, cellCycleTotal = 0;
+            let geneticsCorrect = 0, geneticsTotal = 0;
+            
+            quizQuestions.forEach((q, index) => {
+                // Categorize questions
+                const questionText = q.question.toLowerCase();
+                if (questionText.includes("mitosis") || questionText.includes("prophase") || questionText.includes("metaphase") || questionText.includes("anaphase") || questionText.includes("telophase") || questionText.includes("cytokinesis")) {
+                    mitosisTotal++;
+                    if (userAnswers[index] === q.correct) mitosisCorrect++;
+                } else if (questionText.includes("meiosis") || questionText.includes("crossing over") || questionText.includes("synapsis") || questionText.includes("homologous")) {
+                    meiosisTotal++;
+                    if (userAnswers[index] === q.correct) meiosisCorrect++;
+                } else if (questionText.includes("cell cycle") || questionText.includes("interphase") || questionText.includes("g1") || questionText.includes("g2") || questionText.includes("s phase") || questionText.includes("checkpoint")) {
+                    cellCycleTotal++;
+                    if (userAnswers[index] === q.correct) cellCycleCorrect++;
+                } else if (questionText.includes("genetic") || questionText.includes("variation") || questionText.includes("chromosome") || questionText.includes("haploid") || questionText.includes("diploid")) {
+                    geneticsTotal++;
+                    if (userAnswers[index] === q.correct) geneticsCorrect++;
+                }
+            });
+            
+            // Determine strengths and areas for improvement
+            if (mitosisTotal > 0 && mitosisCorrect / mitosisTotal >= 0.7) strengths.push("understanding mitosis");
+            else if (mitosisTotal > 0) improvements.push("reviewing mitosis phases and their events");
+            
+            if (meiosisTotal > 0 && meiosisCorrect / meiosisTotal >= 0.7) strengths.push("knowledge of meiosis");
+            else if (meiosisTotal > 0) improvements.push("studying meiosis stages and genetic recombination");
+            
+            if (cellCycleTotal > 0 && cellCycleCorrect / cellCycleTotal >= 0.7) strengths.push("understanding the cell cycle");
+            else if (cellCycleTotal > 0) improvements.push("reviewing cell cycle phases and regulation");
+            
+            if (geneticsTotal > 0 && geneticsCorrect / geneticsTotal >= 0.7) strengths.push("understanding chromosome genetics");
+            else if (geneticsTotal > 0) improvements.push("studying chromosome numbers and genetic variation");
+            
+            // If no specific strengths identified, add generic ones
+            if (strengths.length === 0) {
+                strengths = ["basic understanding of cell division concepts"];
+            }
+            
+            // Generate detailed feedback with explanations for incorrect answers
+            let detailedFeedback = "<h3>Question Review</h3>";
+            quizQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                
+                detailedFeedback += `
+                    <div class="feedback">
+                        <p><strong>Question ${index + 1}:</strong> ${q.question}</p>
+                        <p>Your answer: ${userAnswer !== -1 ? q.options[userAnswer] : "Not answered"} 
+                        ${isCorrect ? '<span style="color:green">✓ Correct</span>' : '<span style="color:red">✗ Incorrect</span>'}</p>
+                        ${!isCorrect ? `<p>Correct answer: ${q.options[q.correct]}</p>` : ''}
+                        <p><strong>Explanation:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = `
+                <h2>Quiz Results</h2>
+                <div class="score">${score}/${quizQuestions.length} (${percentage}%)</div>
+                
+                <div class="feedback">
+                    <h3>Performance Analysis</h3>
+                    <p><span class="strength">Strengths:</span> ${strengths.join(', ')}</p>
+                    <p><span class="improvement">Areas for Improvement:</span> ${improvements.join(', ')}</p>
+                    
+                    <h4>How to Improve:</h4>
+                    <ul>
+                        <li>Review the stages of mitosis and meiosis side by side</li>
+                        <li>Study the mechanisms of genetic variation in meiosis</li>
+                        <li>Practice drawing and labeling cell division diagrams</li>
+                        <li>Watch the recommended videos on Mitosis & Meiosis</li>
+                    </ul>
+                </div>
+                
+                <p>${percentage >= 80 ? 'Excellent work! You have mastered cell division concepts.' : 
+                    percentage >= 60 ? 'Good job! You understand the basics but could benefit from more practice.' : 
+                    'Keep studying! Review the material and try the quiz again to improve your understanding.'}</p>
+                
+                ${detailedFeedback}
+                
+                <button id="retryQuiz" class="btn">Retry Quiz</button>
+            `;
+            
+            document.getElementById('retryQuiz').addEventListener('click', function() {
+                location.reload();
+            });
+            
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
